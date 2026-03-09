@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎬 YouTube Pre-Bootcamp Compilado</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --notion-bg: #ffffff;
+            --notion-text: #37352f;
+            --notion-text-light: #787774;
+            --notion-border: #e3e2e0;
+            --notion-hover: #f1f1ef;
+            --notion-blue: #2383e2;
+            --notion-blue-bg: #e7f3ff;
+            --notion-purple: #9065b0;
+            --notion-purple-bg: #f4ecf7;
+            --notion-green: #0f7b6c;
+            --notion-green-bg: #dbeddb;
+            --notion-orange: #d9730d;
+            --notion-orange-bg: #fdecc8;
+            --notion-red: #e03e3e;
+            --notion-red-bg: #ffe2dd;
+            --notion-yellow-bg: #fbf3db;
+            --notion-gray-bg: #f1f1ef;
+            --notion-code-bg: #f7f6f3;
+            --sidebar-bg: #fbfbfa;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--notion-text);
+            background: var(--notion-bg);
+            line-height: 1.7;
+            font-size: 16px;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--notion-border);
+            padding: 16px 12px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 10;
+        }
+
+        .sidebar-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--notion-text-light);
+            padding: 6px 8px;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 11px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px;
+            color: var(--notion-text);
+            text-decoration: none;
+            font-size: 14px;
+            border-radius: 4px;
+            transition: background 0.1s;
+        }
+
+        .sidebar a:hover { background: var(--notion-hover); }
+        .sidebar a .icon { font-size: 16px; }
+
+        .sidebar .section-group {
+            margin-bottom: 16px;
+        }
+
+        /* Main content */
+        .main {
+            margin-left: 260px;
+            flex: 1;
+            max-width: 900px;
+            padding: 80px 96px 120px;
+        }
+
+        /* Cover */
+        .cover {
+            margin: -80px -96px 40px;
+            height: 200px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 70%, #e94560 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 0 96px 0;
+            position: relative;
+        }
+
+        .cover-emoji {
+            font-size: 78px;
+            position: relative;
+            top: 40px;
+            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.15));
+        }
+
+        .page-title {
+            font-size: 40px;
+            font-weight: 700;
+            margin-top: 52px;
+            margin-bottom: 4px;
+            line-height: 1.2;
+        }
+
+        .page-subtitle {
+            color: var(--notion-text-light);
+            font-size: 16px;
+            margin-bottom: 32px;
+        }
+
+        /* Headings */
+        h2 {
+            font-size: 24px;
+            font-weight: 600;
+            margin: 48px 0 16px;
+            padding-top: 16px;
+        }
+
+        h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 32px 0 12px;
+        }
+
+        h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 24px 0 8px;
+        }
+
+        p { margin-bottom: 12px; }
+
+        /* Callout blocks */
+        .callout {
+            display: flex;
+            gap: 12px;
+            padding: 16px;
+            border-radius: 4px;
+            margin: 16px 0;
+            font-size: 15px;
+        }
+
+        .callout-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+        .callout-blue { background: var(--notion-blue-bg); }
+        .callout-purple { background: var(--notion-purple-bg); }
+        .callout-green { background: var(--notion-green-bg); }
+        .callout-orange { background: var(--notion-orange-bg); }
+        .callout-red { background: var(--notion-red-bg); }
+        .callout-yellow { background: var(--notion-yellow-bg); }
+        .callout-gray { background: var(--notion-gray-bg); }
+
+        /* Toggle blocks */
+        .toggle {
+            border: 1px solid var(--notion-border);
+            border-radius: 4px;
+            margin: 12px 0;
+            overflow: hidden;
+        }
+
+        .toggle summary {
+            padding: 12px 16px;
+            cursor: pointer;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            user-select: none;
+            list-style: none;
+        }
+
+        .toggle summary::-webkit-details-marker { display: none; }
+
+        .toggle summary::before {
+            content: '▶';
+            font-size: 10px;
+            transition: transform 0.2s;
+            color: var(--notion-text-light);
+        }
+
+        .toggle[open] summary::before { transform: rotate(90deg); }
+
+        .toggle-content {
+            padding: 0 16px 16px;
+            border-top: 1px solid var(--notion-border);
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 14px;
+        }
+
+        th {
+            text-align: left;
+            padding: 8px 12px;
+            background: var(--notion-gray-bg);
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--notion-text-light);
+            border-bottom: 1px solid var(--notion-border);
+        }
+
+        td {
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--notion-border);
+            vertical-align: top;
+        }
+
+        tr:hover td { background: var(--notion-hover); }
+
+        /* Tags */
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .tag-green { background: var(--notion-green-bg); color: var(--notion-green); }
+        .tag-blue { background: var(--notion-blue-bg); color: var(--notion-blue); }
+        .tag-orange { background: var(--notion-orange-bg); color: var(--notion-orange); }
+        .tag-purple { background: var(--notion-purple-bg); color: var(--notion-purple); }
+        .tag-red { background: var(--notion-red-bg); color: var(--notion-red); }
+
+        /* Code blocks */
+        .code-block {
+            background: var(--notion-code-bg);
+            border-radius: 4px;
+            padding: 16px 20px;
+            font-family: 'SFMono-Regular', Menlo, monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            overflow-x: auto;
+            margin: 16px 0;
+            white-space: pre-wrap;
+        }
+
+        /* Divider */
+        .divider {
+            border: none;
+            border-top: 1px solid var(--notion-border);
+            margin: 32px 0;
+        }
+
+        /* Lists */
+        ul, ol {
+            padding-left: 24px;
+            margin: 8px 0;
+        }
+
+        li { margin: 4px 0; }
+
+        /* Checklist */
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 2px 0;
+        }
+
+        .checklist li::before {
+            content: '☐';
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* Cards grid */
+        .cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .card {
+            border: 1px solid var(--notion-border);
+            border-radius: 4px;
+            padding: 16px;
+            transition: background 0.1s;
+        }
+
+        .card:hover { background: var(--notion-hover); }
+
+        .card-icon { font-size: 24px; margin-bottom: 8px; }
+        .card-title { font-weight: 600; margin-bottom: 4px; font-size: 15px; }
+        .card-desc { font-size: 13px; color: var(--notion-text-light); }
+
+        /* Links */
+        a {
+            color: var(--notion-text);
+            text-decoration: underline;
+            text-decoration-color: var(--notion-border);
+            text-underline-offset: 3px;
+        }
+
+        a:hover {
+            text-decoration-color: var(--notion-text);
+        }
+
+        /* Bold */
+        strong { font-weight: 600; }
+
+        /* Inline code */
+        code {
+            background: var(--notion-code-bg);
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: 'SFMono-Regular', Menlo, monospace;
+            font-size: 85%;
+            color: var(--notion-red);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .sidebar { display: none; }
+            .main { margin-left: 0; padding: 60px 24px 80px; }
+            .cover { margin: -60px -24px 32px; padding: 0 24px 0; height: 160px; }
+            .page-title { font-size: 32px; }
+            .cards { grid-template-columns: 1fr; }
+        }
+
+        /* Scroll anchor offset */
+        [id] { scroll-margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<nav class="sidebar">
+    <div class="section-group">
+        <div class="sidebar-title">Contenido</div>
+        <a href="#workflows"><span class="icon">🔄</span> Workflows Reales</a>
+        <a href="#ali"><span class="icon">📺</span> Ali Abdaal</a>
+        <a href="#colin"><span class="icon">🎬</span> Colin & Samir</a>
+        <a href="#paddy"><span class="icon">🧠</span> Paddy Galloway</a>
+        <a href="#semana"><span class="icon">📅</span> Semana Tipo</a>
+    </div>
+    <div class="section-group">
+        <div class="sidebar-title">Guiones</div>
+        <a href="#templates"><span class="icon">✍️</span> Templates de Guión</a>
+        <a href="#universal"><span class="icon">📋</span> Framework Universal</a>
+        <a href="#storytelling"><span class="icon">🎭</span> Storytelling</a>
+        <a href="#listicle"><span class="icon">📝</span> Listicle</a>
+    </div>
+    <div class="section-group">
+        <div class="sidebar-title">Producción</div>
+        <a href="#batching"><span class="icon">⚡</span> Sistema de Batching</a>
+        <a href="#assets"><span class="icon">📁</span> Banco de Assets</a>
+    </div>
+    <div class="section-group">
+        <div class="sidebar-title">Herramientas</div>
+        <a href="#tools"><span class="icon">🛠️</span> Tools & Stack</a>
+        <a href="#stack"><span class="icon">🎯</span> Stack Recomendado</a>
+    </div>
+    <div class="section-group">
+        <div class="sidebar-title">Libros</div>
+        <a href="#libros"><span class="icon">📚</span> Libros Esenciales</a>
+    </div>
+    <div class="section-group">
+        <div class="sidebar-title">Estudiar</div>
+        <a href="#videos"><span class="icon">📺</span> Videos Clave</a>
+    </div>
+</nav>
+
+<main class="main">
+    <div class="cover">
+        <div class="cover-emoji">🎬</div>
+    </div>
+
+    <h1 class="page-title">YouTube Pre-Bootcamp Compilado</h1>
+    <p class="page-subtitle">Preparación antes del 90 Day Breakthrough — 30 de marzo 2026 · Compilado por Tino 🦕</p>
+
+    <div class="callout callout-blue">
+        <span class="callout-icon">💡</span>
+        <div>
+            <strong>Objetivo:</strong> Llegar al bootcamp entendiendo cómo funcionan los sistemas de producción de YouTubers exitosos, para que el programa te enseñe a construir el tuyo sin quemarte en el proceso.
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <hr class="divider">
+    <h2 id="workflows">🔄 Workflows Reales de YouTubers Grandes</h2>
+
+    <h3 id="ali">📺 Ali Abdaal <span class="tag tag-purple">4M+ subs</span></h3>
+    <ul>
+        <li><strong>Cadencia:</strong> 1 video largo + 2 Shorts por semana</li>
+        <li><strong>Herramienta central:</strong> Notion (database de ideas → producción → publicación)</li>
+        <li><strong>Proceso:</strong> Idea → Outline → Script → Film → Edit → Review → Publish</li>
+        <li><strong>Clave:</strong> Al principio hacía TODO solo. Su sistema en Notion es lo que le permitió escalar.</li>
+        <li><strong>IA:</strong> Creó FireCut (plugin de Premiere) para automatizar cortes de silencios, zooms y capítulos.</li>
+    </ul>
+    <div class="callout callout-green">
+        <span class="callout-icon">🔗</span>
+        <div><strong>Recurso gratuito:</strong> <a href="https://aliabdaal.com/youtube/the-ultimate-guide-to-youtube/" target="_blank">The Ultimate Guide to YouTube — Ali Abdaal</a></div>
+    </div>
+
+    <h3 id="colin">🎬 Colin & Samir <span class="tag tag-purple">1.5M+ subs</span></h3>
+    <ul>
+        <li><strong>Filosofía:</strong> "Proceso > Inspiración". Hacen videos que SOLO ellos pueden hacer.</li>
+        <li><strong>Clave:</strong> Ser "process-oriented" — tener un sistema semanal que funcione <em>sin importar si estás motivado o no</em>.</li>
+        <li><strong>Producción sustentable:</strong> No intentar hacer el video perfecto, sino hacer muchos videos buenos consistentemente.</li>
+    </ul>
+    <div class="callout callout-gray">
+        <span class="callout-icon">💬</span>
+        <div><em>"We wanted to build a foundation of how can we make our content on a weekly basis, no matter what. That comes back to being very process oriented."</em> — Samir Chaudry</div>
+    </div>
+
+    <h3 id="paddy">🧠 Paddy Galloway <span class="tag tag-orange">Estratega de MrBeast</span></h3>
+    <ul>
+        <li><strong>Clientes:</strong> MrBeast, Ryan Trahan, Noah Kagan</li>
+        <li><strong>Filosofía:</strong> "Crea un monopolio de ti" — no compitas, encuentra tu ángulo único.</li>
+        <li><strong>Framework:</strong> Concepto → Packaging (título + thumbnail) → Ejecución</li>
+    </ul>
+    <div class="callout callout-red">
+        <span class="callout-icon">🔥</span>
+        <div><strong>Insight clave:</strong> El 80% del éxito de un video se decide ANTES de grabar (idea + packaging).</div>
+    </div>
+
+    <h3 id="semana">📅 Semana Tipo — Creador Solo</h3>
+    <table>
+        <thead>
+            <tr><th>Día</th><th>Actividad</th><th>Tiempo</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><strong>Lunes</strong></td><td>Research + brainstorm ideas</td><td>2h</td></tr>
+            <tr><td><strong>Martes</strong></td><td>Escribir guión</td><td>2-3h</td></tr>
+            <tr><td><strong>Miércoles</strong></td><td>Grabar</td><td>2-3h</td></tr>
+            <tr><td><strong>Jueves-Viernes</strong></td><td>Editar</td><td>4-6h</td></tr>
+            <tr><td><strong>Sábado</strong></td><td>Thumbnail + título + programar</td><td>1h</td></tr>
+            <tr><td><strong>Domingo</strong></td><td>Descanso + estudiar contenido de otros</td><td>—</td></tr>
+        </tbody>
+    </table>
+    <p><span class="tag tag-blue">Total: ~12-16h/semana para 1 video</span></p>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <hr class="divider">
+    <h2 id="templates">✍️ Templates de Guión</h2>
+
+    <h3 id="universal">📋 Framework Universal</h3>
+    <p>La estructura que funciona para cualquier tipo de video:</p>
+    <div class="code-block">🎣 HOOK (0-30 seg)
+"¿Sabías que [dato sorprendente]?" / "Esto cambió completamente mi [X]"
+→ Promesa clara de lo que van a aprender/sentir
+
+📋 SETUP (30 seg - 1 min)
+Contexto rápido: quién eres, por qué importa, qué van a obtener
+→ "En este video te voy a mostrar [1], [2] y [3]"
+
+📦 SECCIONES (cuerpo del video)
+Sección 1: [Punto principal] + ejemplo/historia
+Sección 2: [Punto principal] + ejemplo/historia  
+Sección 3: [Punto principal] + ejemplo/historia
+→ Transiciones con mini-hooks: "Pero esto no es lo más interesante..."
+
+🎁 PAYOFF (antes del final)
+Resumen + la lección principal
+→ El momento "aha" que justifica todo el video
+
+📢 CTA (últimos 15 seg)
+"Si te sirvió, suscríbete" / "Cuéntame en los comentarios"
+→ Breve, natural, no desesperado</div>
+
+    <h3 id="storytelling">🎭 Framework Storytelling</h3>
+    <p>Para videos narrativos y personales:</p>
+    <div class="code-block">🎭 EL PROBLEMA (hook emocional)
+"Yo estaba [situación relatable]..."
+
+⚡ EL CONFLICTO (tensión)
+"Pero entonces pasó [algo inesperado]..."
+
+🔄 EL JOURNEY (desarrollo)
+"Intenté [esto], no funcionó. Luego descubrí [aquello]..."
+
+💡 LA REVELACIÓN (climax)
+"Y ahí fue cuando entendí que..."
+
+🎯 LA LECCIÓN (payoff)
+"Lo que aprendí es [insight aplicable para el viewer]"</div>
+
+    <h3 id="listicle">📝 Framework Listicle</h3>
+    <p>El formato más fácil para empezar — ranking de cosas:</p>
+    <div class="code-block">🎣 HOOK: "Estos son los [X] [cosas] que [beneficio]"
+📋 SETUP: "Vamos del menos al más importante"
+
+#X: [Item] — Por qué importa + ejemplo rápido (1-2 min c/u)
+#X-1: [Item] — Transición: "Pero este siguiente es aún mejor"
+...
+#1: [Item] — El más largo y detallado (3-4 min)
+
+🎁 BONUS: "Y un extra que no esperaban..."
+📢 CTA</div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <hr class="divider">
+    <h2 id="batching">⚡ Sistema de Batching</h2>
+
+    <div class="callout callout-yellow">
+        <span class="callout-icon">💡</span>
+        <div><strong>Concepto:</strong> Grabar 3 videos en 1 día = 3 semanas de contenido. Cambiar outfit entre videos para que parezcan días distintos.</div>
+    </div>
+
+    <details class="toggle">
+        <summary>📋 Checklist — Día antes de grabar</summary>
+        <div class="toggle-content">
+            <ul class="checklist">
+                <li>3-4 guiones escritos y revisados</li>
+                <li>Outfits diferentes para cada video</li>
+                <li>Setup de cámara/luces listo (no desarmar entre videos)</li>
+                <li>Lista de B-roll necesario por video</li>
+                <li>Agua, snacks, energía lista</li>
+            </ul>
+        </div>
+    </details>
+
+    <details class="toggle">
+        <summary>🎥 Agenda — Día de grabación</summary>
+        <div class="toggle-content">
+            <table>
+                <thead><tr><th>Hora</th><th>Actividad</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>9:00</strong></td><td>Video 1 (el más difícil — estás fresco)</td></tr>
+                    <tr><td><strong>10:30</strong></td><td>Cambio de outfit + break</td></tr>
+                    <tr><td><strong>11:00</strong></td><td>Video 2</td></tr>
+                    <tr><td><strong>12:30</strong></td><td>Almuerzo</td></tr>
+                    <tr><td><strong>13:30</strong></td><td>Video 3</td></tr>
+                    <tr><td><strong>15:00</strong></td><td>B-roll general (tomas reutilizables)</td></tr>
+                    <tr><td><strong>16:00</strong></td><td>Shorts / clips cortos</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </details>
+
+    <h3 id="assets">📁 Banco de Assets Pre-organizados</h3>
+    <p>Estructura de carpetas en tu Mac:</p>
+    <div class="code-block">📁 YouTube-Assets/
+├── 📁 B-Roll/          → Tomas genéricas reutilizables
+├── 📁 Memes/           → Por categoría (reacción, sorpresa, fail, etc.)
+├── 📁 SFX/             → Efectos de sonido (whoosh, pop, ding, laugh)
+├── 📁 Música/          → Por mood (energética, chill, dramática)
+├── 📁 Overlays/        → Textos, lower thirds, transiciones
+├── 📁 Thumbnails/      → Templates base en Canva
+└── 📁 Intros-Outros/   → Pre-editados, solo arrastrar</div>
+    <div class="callout callout-orange">
+        <span class="callout-icon">⚡</span>
+        <div><strong>Regla de oro:</strong> Cada vez que encuentres un meme, SFX o canción que te guste, guárdala inmediatamente en la carpeta correcta. Así cuando editas, NO pierdes tiempo buscando.</div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <hr class="divider">
+    <h2 id="tools">🛠️ Tools que Aceleran Todo</h2>
+
+    <h4>🔍 Research & Ideas</h4>
+    <table>
+        <thead><tr><th>Tool</th><th>Qué hace</th><th>Precio</th></tr></thead>
+        <tbody>
+            <tr><td><strong>VidIQ</strong></td><td>Keywords, trends, ideas, análisis de competidores</td><td><span class="tag tag-green">Gratis</span> / $7.50/mo</td></tr>
+            <tr><td><strong>TubeBuddy</strong></td><td>SEO, A/B test thumbnails, best time to post</td><td><span class="tag tag-green">Gratis</span> / $4/mo</td></tr>
+            <tr><td><strong>Tino 🦕</strong></td><td>Research profundo, tendencias, validación de ideas</td><td><span class="tag tag-green">Ya lo tienes</span></td></tr>
+            <tr><td><strong>Google Trends</strong></td><td>Ver qué está buscando la gente</td><td><span class="tag tag-green">Gratis</span></td></tr>
+            <tr><td><strong>AnswerThePublic</strong></td><td>Preguntas que hace la gente sobre un tema</td><td><span class="tag tag-green">Gratis</span> (limitado)</td></tr>
+        </tbody>
+    </table>
+
+    <h4>✍️ Guiones</h4>
+    <table>
+        <thead><tr><th>Tool</th><th>Qué hace</th><th>Precio</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Tino 🦕</strong></td><td>Borradores completos, reescrituras, hooks</td><td><span class="tag tag-green">Ya lo tienes</span></td></tr>
+            <tr><td><strong>Claude / ChatGPT</strong></td><td>Brainstorm, outlines, variaciones</td><td><span class="tag tag-green">Gratis</span> / $</td></tr>
+            <tr><td><strong>Subscribr</strong></td><td>Scripts con viral hooks + data de YouTube</td><td>AppSumo deal</td></tr>
+        </tbody>
+    </table>
+
+    <h4>🎨 Thumbnails</h4>
+    <table>
+        <thead><tr><th>Tool</th><th>Qué hace</th><th>Precio</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Canva</strong></td><td>Templates de thumbnails, fácil de usar</td><td><span class="tag tag-green">Gratis</span> / $13/mo Pro</td></tr>
+            <tr><td><strong>Adobe Express</strong></td><td>Similar a Canva, integrado con Adobe</td><td><span class="tag tag-green">Gratis</span></td></tr>
+            <tr><td><strong>TubeBuddy A/B Test</strong></td><td>Prueba 2 thumbnails y ve cuál gana</td><td>$4/mo+</td></tr>
+        </tbody>
+    </table>
+
+    <h4>🎵 Música & SFX</h4>
+    <table>
+        <thead><tr><th>Tool</th><th>Qué hace</th><th>Precio</th></tr></thead>
+        <tbody>
+            <tr><td><strong>YouTube Audio Library</strong></td><td>Música y SFX gratis de YouTube</td><td><span class="tag tag-green">GRATIS</span></td></tr>
+            <tr><td><strong>Epidemic Sound</strong></td><td>La mejor librería (usada por Ali Abdaal)</td><td>$13/mo</td></tr>
+            <tr><td><strong>Artlist</strong></td><td>Premium, calidad cine</td><td>$10/mo</td></tr>
+            <tr><td><strong>Pixabay Music</strong></td><td>Música libre decente</td><td><span class="tag tag-green">GRATIS</span></td></tr>
+            <tr><td><strong>Uppbeat</strong></td><td>Buena selección gratuita</td><td><span class="tag tag-green">Gratis</span> (con crédito)</td></tr>
+        </tbody>
+    </table>
+
+    <h4>✂️ Edición</h4>
+    <table>
+        <thead><tr><th>Tool</th><th>Qué hace</th><th>Precio</th></tr></thead>
+        <tbody>
+            <tr><td><strong>CapCut Desktop</strong></td><td>Tu editor principal — tiene TODO</td><td><span class="tag tag-green">GRATIS</span></td></tr>
+            <tr><td><strong>CapCut Pro</strong></td><td>Templates premium, más efectos</td><td>$8/mo</td></tr>
+            <tr><td><strong>Gling</strong></td><td>Quita silencios y tomas malas con IA</td><td>$15/mo</td></tr>
+        </tbody>
+    </table>
+
+    <h4>📋 Organización</h4>
+    <table>
+        <thead><tr><th>Tool</th><th>Qué hace</th><th>Precio</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Notion</strong></td><td>Base de datos de ideas, pipeline, calendario</td><td><span class="tag tag-green">GRATIS</span></td></tr>
+            <tr><td><strong>Thomas Frank Template</strong></td><td>Template de Notion para YouTubers</td><td><span class="tag tag-green">GRATIS</span></td></tr>
+        </tbody>
+    </table>
+
+    <h3 id="stack">🎯 Stack Recomendado para Arrancar</h3>
+    <div class="cards">
+        <div class="card">
+            <div class="card-icon">💚</div>
+            <div class="card-title">Stack Gratis ($0/mo)</div>
+            <div class="card-desc">CapCut + YouTube Audio Library + Notion + VidIQ free + Canva free + Tino 🦕</div>
+        </div>
+        <div class="card">
+            <div class="card-icon">⭐</div>
+            <div class="card-title">Stack Pro (~$20/mo)</div>
+            <div class="card-desc">Todo lo gratis + Epidemic Sound ($13) + VidIQ Pro ($7.50) — la música premium marca la diferencia</div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <hr class="divider">
+    <h2 id="libros">📚 Libros que Realmente Cambian Canales</h2>
+    <p>No los típicos libros genéricos. Estos son los que recomiendan los estrategas más serios:</p>
+
+    <h4>Tier S — Te cambian la forma de pensar</h4>
+    <table>
+        <thead><tr><th>Libro</th><th>Autor</th><th>Recomendado por</th><th>Por qué</th></tr></thead>
+        <tbody>
+            <tr>
+                <td><strong>Storyworthy</strong> 🏆</td>
+                <td>Matthew Dicks</td>
+                <td>Ali Abdaal, Paddy Galloway</td>
+                <td>Cambia cómo piensas sobre historias. El 80% de retención en YouTube.</td>
+            </tr>
+            <tr>
+                <td><strong>Story Genius</strong></td>
+                <td>Lisa Cron</td>
+                <td>Paddy Galloway</td>
+                <td>Cómo el cerebro procesa historias. Guiones que la gente SIENTE.</td>
+            </tr>
+            <tr>
+                <td><strong>Made to Stick</strong></td>
+                <td>Chip & Dan Heath</td>
+                <td>Paddy Galloway, Reddit</td>
+                <td>Por qué algunas ideas pegan. Aplica a títulos, hooks, conceptos.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h4>Tier A — Estrategia y mentalidad</h4>
+    <table>
+        <thead><tr><th>Libro</th><th>Autor</th><th>Por qué</th></tr></thead>
+        <tbody>
+            <tr>
+                <td><strong>The YouTube Formula</strong></td>
+                <td>Derral Eves</td>
+                <td>Intro de MrBeast. Lo más técnico sobre el algoritmo, CTR, retención.</td>
+            </tr>
+            <tr>
+                <td><strong>Building a StoryBrand</strong></td>
+                <td>Donald Miller</td>
+                <td>Posiciona tu canal como una historia donde el viewer es el héroe.</td>
+            </tr>
+            <tr>
+                <td><strong>Zero to One</strong></td>
+                <td>Peter Thiel</td>
+                <td>"Crea un monopolio de ti" — encuentra tu ángulo único.</td>
+            </tr>
+            <tr>
+                <td><strong>The War of Art</strong></td>
+                <td>Steven Pressfield</td>
+                <td>Destruye "la Resistencia" que te hace procrastinar y no publicar.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="callout callout-purple">
+        <span class="callout-icon">📖</span>
+        <div><strong>Orden de lectura:</strong> 1) Storyworthy (antes del 30) → 2) Made to Stick → 3) The War of Art (lo lees en 1 día). Los demás durante el bootcamp.</div>
+    </div>
+
+    <h4>❌ Los que NO valen la pena</h4>
+    <div class="callout callout-red">
+        <span class="callout-icon">🚫</span>
+        <div>
+            <strong>YouTube Secrets</strong> (Sean Cannell) — genérico<br>
+            <strong>"How to Start a YouTube Channel in 202X"</strong> — basura<br>
+            <strong>5Cs YouTube Formula</strong> — meh
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <hr class="divider">
+    <h2 id="videos">📺 Videos para Estudiar</h2>
+    <p>Workflows y sistemas de creadores exitosos:</p>
+
+    <table>
+        <thead><tr><th>#</th><th>Creador</th><th>Video</th><th>Tema</th></tr></thead>
+        <tbody>
+            <tr><td>1</td><td><strong>Ali Abdaal</strong></td><td>"My Entire YouTube Workflow Using Notion"</td><td>Sistema de organización</td></tr>
+            <tr><td>2</td><td><strong>Colin & Samir</strong></td><td>Entrevistas con creadores grandes</td><td>Sistemas reales de producción</td></tr>
+            <tr><td>3</td><td><strong>Paddy Galloway</strong></td><td>"How to Hit 100k on YouTube"</td><td>Framework completo de estrategia</td></tr>
+            <tr><td>4</td><td><strong>Thomas Frank</strong></td><td>"My YouTube Workflow"</td><td>Notion template en acción</td></tr>
+            <tr><td>5</td><td><strong>Aprilynne Alter</strong></td><td>Su propio canal</td><td>Estudia a tu futura coach</td></tr>
+        </tbody>
+    </table>
+
+    <div class="callout callout-green">
+        <span class="callout-icon">🔗</span>
+        <div>
+            <strong>Links útiles:</strong><br>
+            <a href="https://aliabdaal.com/youtube/the-ultimate-guide-to-youtube/" target="_blank">Ali Abdaal — Ultimate Guide to YouTube</a><br>
+            <a href="https://thomasjfrank.com/templates/notion-video-project-tracker/" target="_blank">Thomas Frank — Notion YouTube Template (gratis)</a><br>
+            <a href="https://www.notion.com/templates/video-production" target="_blank">Notion — Simple Content Planner (gratis)</a><br>
+            <a href="https://90dbt.com/" target="_blank">90 Day Breakthrough — Aprilynne Alter</a><br>
+            <a href="https://viralvelocity.app/free-youtube-script-templates" target="_blank">50+ Script Templates (gratis)</a>
+        </div>
+    </div>
+
+    <hr class="divider">
+    <p style="color: var(--notion-text-light); font-size: 13px; text-align: center; margin-top: 32px;">
+        Compilado por Tino 🦕 — Marzo 9, 2026<br>
+        Para el bootcamp 90 Day Breakthrough de Fabi
+    </p>
+</main>
+
+</body>
+</html>
